@@ -1573,10 +1573,10 @@ setTimeout(function () {
           </div>
           <label class="field-lbl">Platforms</label>
           <div class="chip-row" id="cr-plat">
-            <button class="chip on" data-v="B站">B站</button>
-            <button class="chip" data-v="YouTube">YouTube</button>
+            <button class="chip" data-v="B站">B站</button>
+            <button class="chip on" data-v="YouTube">YouTube</button>
           </div>
-          <label style="display:flex;gap:9px;align-items:center;font-size:12px;margin-bottom:18px"><input id="include-xiaohongshu" type="checkbox" checked>同时匹配小红书补充教程（打开原帖）</label>
+          <label style="display:flex;gap:9px;align-items:center;font-size:12px;margin-bottom:18px"><input id="include-xiaohongshu" type="checkbox">同时匹配小红书补充教程（打开原帖）</label>
           <!-- Public service access -->
           <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;padding:12px 14px;background:var(--a-light);border:1px solid var(--a-light);border-radius:14px">
             <div>
@@ -2016,7 +2016,7 @@ setTimeout(function () {
 const S = {
   skill: '', level: 'complete beginner',
   duration: '1 month', freq: 3, selectedDates: [], len: '30 min',
-  style: 'visual demos', platforms: ['B站'], includeXiaohongshu:true,
+  style: 'visual demos', platforms: ['YouTube'], includeXiaohongshu:false,
   lessons: [], done: new Set(), serviceWarnings: [],
   curLesson: null, prevTab: 'home',
   calMonth: new Date().getMonth(), calYear: new Date().getFullYear(),
@@ -2292,8 +2292,8 @@ async function submitQuickMode() {
     S.freq = Math.min(7, Math.max(2, parseInt(parsed.freqPerWeek) || 3));
     S.len = ['15 min','30 min','45 min','60 min'].includes(parsed.sessionMinutes) ? parsed.sessionMinutes : '30 min';
     S.style = 'visual demos';
-    S.platforms = ['B站'];
-    S.includeXiaohongshu = true;
+    S.platforms = ['YouTube'];
+    S.includeXiaohongshu = false;
 
     // Build session dates. For "urgent" requests, schedule near-daily
     // sessions starting tomorrow regardless of weekday, since the user
@@ -2615,7 +2615,7 @@ async function startGenerate() {
   S.style = chipVal('cr-style') || 'visual demos';
   S.platforms = [...document.querySelectorAll('#cr-plat .chip.on')].map(c => c.dataset.v);
   S.includeXiaohongshu=document.getElementById('include-xiaohongshu').checked;
-  if (!S.platforms.length) S.platforms = ['B站'];
+  if (!S.platforms.length) S.platforms = ['YouTube'];
 
   await runGeneration();
 }
@@ -2729,7 +2729,7 @@ const ytSearchCache = new Map();
 
 async function resolveAllLessonVideos(lessons) {
   if(!hasVideoService())throw new Error('教程搜索服务暂不可用，请稍后重试');
-  const platforms=S.platforms?.length?[...S.platforms]:['B站'];
+  const platforms=S.platforms?.length?[...S.platforms]:['YouTube'];
   const usesBili=platforms.includes('B站'),batchSize=usesBili?6:48,planId=S.planId;
   const skill=S.skill,goal=S.goal||'',level=S.level,minutes=parseInt(S.len)||30;
   const hasVideo=l=>(l.videos||[]).some(v=>!v.noVideo&&SkillPathVideos.valid(v));
@@ -3415,6 +3415,7 @@ function openLesson(id, from) {
   S.prevTab = from || 'home';
 
   document.getElementById('lesson-back-btn').onclick = () => {
+    flushPendingNote();if(pendingNote)return;
     ytHide();
     const dest = ['plan','calendar','review'].includes(S.prevTab) ? S.prevTab : 'home';
     showScreen(dest);
@@ -3783,7 +3784,14 @@ function setActiveTab(name) {
   });
   positionNavLiquid(name);
 }
-function goTab(name) { if(name!=='lesson')ytHide(); showScreen(name); setActiveTab(name); if (name === 'review') renderReview(); }
+function goTab(name) {
+  flushPendingNote();
+  if (pendingNote) return;
+  if (name !== 'lesson') ytHide();
+  showScreen(name);
+  setActiveTab(name);
+  if (name === 'review') renderReview();
+}
 
 function positionNavLiquid(name) {
   const liquid = document.getElementById('nav-liquid');
