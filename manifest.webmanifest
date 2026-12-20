@@ -1,13 +1,14 @@
 {
   "id": "./",
-  "name": "SkillPath",
+  "name": "SkillPath — 先决定自己",
   "short_name": "SkillPath",
+  "description": "不被算法推着走，把兴趣变成一条清晰的学习路径。",
   "lang": "zh-CN",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#d8d5c5",
-  "theme_color": "#d8d5c5",
+  "background_color": "#f1ecdf",
+  "theme_color": "#f1ecdf",
   "icons": [
     {
       "src": "./web-icon.png",

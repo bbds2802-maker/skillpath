@@ -1,2 +1,232 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><meta name="theme-color" content="#d8d5c5"><title>SkillPath</title><style>html,body{margin:0;background:#d8d5c5}</style><script>location.replace(new URL('./learn.html'+location.search+location.hash,location.href).href)</script><noscript><meta http-equiv="refresh" content="0;url=./learn.html"></noscript></head><body></body></html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#f1ecdf">
+  <meta name="description" content="SkillPath — 不被算法推着走，把兴趣变成一条清晰的学习路径。">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="SkillPath">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./web-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+  <title>SkillPath — 先决定自己</title>
+</head>
+<body>
+  <div class="desktop-meta desktop-meta--left" aria-hidden="true">
+    <span>SKILLPATH / PERSONAL LEARNING SYSTEM</span>
+    <i></i>
+    <small>INTENTION OVER ALGORITHM</small>
+  </div>
+  <div class="desktop-meta desktop-meta--right" aria-hidden="true">
+    <span>SP—001</span>
+    <div class="desktop-pixel-path"><i></i><i></i><i></i><i></i><i></i></div>
+    <small>LEARN AT YOUR OWN PACE</small>
+  </div>
+
+  <div id="app" class="app-shell">
+    <section id="splash-screen" class="screen splash-screen" aria-label="SkillPath 启动页">
+      <header class="splash-top">
+        <span class="micro-label">PERSONAL LEARNING SYSTEM</span>
+        <span class="serial-label">SP—001</span>
+      </header>
+
+      <div class="splash-main">
+        <div class="emblem-stage" aria-hidden="true">
+          <span class="orbit orbit--one"></span>
+          <span class="orbit orbit--two"></span>
+          <span class="coordinate coordinate--top">Y</span>
+          <span class="coordinate coordinate--bottom">X</span>
+          <div class="emblem-card">
+            <i class="screw screw--tl"></i><i class="screw screw--tr"></i>
+            <i class="screw screw--bl"></i><i class="screw screw--br"></i>
+            <div class="emblem-well">
+              <svg class="brand-path brand-path--large" viewBox="0 0 96 96" fill="none">
+                <g class="pixel-grid">
+                  <path d="M12 18h3M12 30h3M12 42h3M12 54h3M12 66h3M12 78h3M24 84v-3M36 84v-3M48 84v-3M60 84v-3M72 84v-3M84 84v-3"/>
+                </g>
+                <path class="path-underlay" d="M20 72h16V56h16V40h16V24h12"/>
+                <path class="path-line" d="M20 72h16V56h16V40h16V24h12"/>
+                <rect class="path-node" x="15" y="67" width="10" height="10"/>
+                <rect class="path-node path-node--mid" x="47" y="35" width="10" height="10"/>
+                <path class="path-arrow" d="M68 16h16v16"/>
+              </svg>
+            </div>
+            <span class="emblem-caption">PATH / 01</span>
+            <span class="emblem-light"></span>
+          </div>
+        </div>
+
+        <div class="brand-lockup">
+          <p class="eyebrow">YOUR CURIOSITY, ON TRACK</p>
+          <h1>Skill<span>Path</span></h1>
+          <p class="splash-slogan">在被算法决定之前，<br>先决定自己。</p>
+        </div>
+      </div>
+
+      <footer class="splash-footer">
+        <div class="boot-readout">
+          <span id="boot-label">正在初始化专注空间</span>
+          <span id="boot-count">00</span>
+        </div>
+        <div class="boot-track" aria-hidden="true"><span id="boot-progress"></span></div>
+        <button id="enter-app" class="splash-enter" type="button">
+          <span>轻触进入</span>
+          <svg class="icon"><use href="#i-arrow-right"></use></svg>
+        </button>
+        <p class="version-label">SKILLPATH OS · VERSION 0.1</p>
+      </footer>
+    </section>
+
+    <section id="goal-screen" class="screen goal-screen" aria-label="学习目标选择" hidden>
+      <header class="onboarding-header">
+        <button id="goal-brand" class="brand-button" type="button" aria-label="返回启动页">
+          <span class="mini-emblem"><svg class="icon"><use href="#i-path"></use></svg></span>
+          <span>SkillPath</span>
+        </button>
+        <span class="step-code">01 / DIRECTION</span>
+      </header>
+      <div class="step-track" aria-label="学习目标设置进度：第一步，选择方向">
+        <span class="is-current"></span><span></span><span></span>
+      </div>
+
+      <main class="goal-content">
+        <div class="section-kicker"><span class="signal-dot"></span> CHOOSE YOUR DIRECTION</div>
+        <h2>这一次，<br>想学会什么？</h2>
+        <p class="goal-intro">不被推荐牵着走。选一个方向，<br>我们把兴趣变成清晰的学习路径。</p>
+
+        <div class="choice-label"><span>热门技能</span><small>SINGLE SELECT / 单选</small></div>
+        <div id="skill-grid" class="skill-grid" role="group" aria-label="选择想学习的技能">
+          <button class="skill-card" type="button" data-skill="coding" aria-pressed="false">
+            <span class="skill-index">01</span>
+            <span class="skill-icon"><svg class="icon"><use href="#i-code"></use></svg></span>
+            <span class="skill-copy"><strong>编程</strong><small>CODING</small></span>
+            <span class="select-indicator"><svg class="icon"><use href="#i-check"></use></svg></span>
+          </button>
+          <button class="skill-card" type="button" data-skill="design" aria-pressed="false">
+            <span class="skill-index">02</span>
+            <span class="skill-icon"><svg class="icon"><use href="#i-design"></use></svg></span>
+            <span class="skill-copy"><strong>设计</strong><small>DESIGN</small></span>
+            <span class="select-indicator"><svg class="icon"><use href="#i-check"></use></svg></span>
+          </button>
+          <button class="skill-card" type="button" data-skill="photography" aria-pressed="false">
+            <span class="skill-index">03</span>
+            <span class="skill-icon"><svg class="icon"><use href="#i-camera"></use></svg></span>
+            <span class="skill-copy"><strong>摄影</strong><small>PHOTOGRAPHY</small></span>
+            <span class="select-indicator"><svg class="icon"><use href="#i-check"></use></svg></span>
+          </button>
+          <button class="skill-card" type="button" data-skill="language" aria-pressed="false">
+            <span class="skill-index">04</span>
+            <span class="skill-icon"><svg class="icon"><use href="#i-globe"></use></svg></span>
+            <span class="skill-copy"><strong>外语</strong><small>LANGUAGES</small></span>
+            <span class="select-indicator"><svg class="icon"><use href="#i-check"></use></svg></span>
+          </button>
+          <button class="skill-card" type="button" data-skill="music" aria-pressed="false">
+            <span class="skill-index">05</span>
+            <span class="skill-icon"><svg class="icon"><use href="#i-music"></use></svg></span>
+            <span class="skill-copy"><strong>音乐</strong><small>MUSIC</small></span>
+            <span class="select-indicator"><svg class="icon"><use href="#i-check"></use></svg></span>
+          </button>
+          <button class="skill-card" type="button" data-skill="writing" aria-pressed="false">
+            <span class="skill-index">06</span>
+            <span class="skill-icon"><svg class="icon"><use href="#i-writing"></use></svg></span>
+            <span class="skill-copy"><strong>写作</strong><small>WRITING</small></span>
+            <span class="select-indicator"><svg class="icon"><use href="#i-check"></use></svg></span>
+          </button>
+        </div>
+
+        <button id="custom-goal" class="custom-goal" type="button">
+          <span class="custom-goal-icon"><svg class="icon"><use href="#i-plus"></use></svg></span>
+          <span><strong>其他技能</strong><small>自定义我的学习方向</small></span>
+          <svg class="icon custom-goal-arrow"><use href="#i-arrow-right"></use></svg>
+        </button>
+
+        <div class="anti-feed-note">
+          <svg class="icon"><use href="#i-target"></use></svg>
+          <p><strong>没有无尽推荐，只有你的下一步。</strong><span>每次只呈现当下最重要的一课。</span></p>
+        </div>
+      </main>
+
+      <footer class="goal-actions">
+        <div class="selection-readout"><span>当前选择</span><strong id="selection-name">尚未选择</strong></div>
+        <button id="create-path" class="primary-button" type="button" disabled>
+          <span>生成我的学习路径</span><svg class="icon"><use href="#i-arrow-right"></use></svg>
+        </button>
+        <p>没有算法推荐，只有你选择的方向</p>
+      </footer>
+    </section>
+
+    <div id="main-screen" class="main-screen" hidden>
+      <header class="app-header">
+        <div class="app-brand"><span class="mini-emblem"><svg class="icon"><use href="#i-path"></use></svg></span><span>SkillPath</span></div>
+        <div class="focus-status"><span></span> FOCUS MODE</div>
+      </header>
+      <main id="tab-content" class="tab-content" tabindex="-1"></main>
+      <nav class="bottom-nav" aria-label="主导航">
+        <button class="nav-tab is-active" type="button" data-tab="today" aria-current="page">
+          <span class="nav-active-line"></span><svg class="icon"><use href="#i-home"></use></svg><span>今日</span>
+        </button>
+        <button class="nav-tab" type="button" data-tab="path">
+          <span class="nav-active-line"></span><svg class="icon"><use href="#i-route"></use></svg><span>路径</span>
+        </button>
+        <button class="nav-tab" type="button" data-tab="focus">
+          <span class="nav-active-line"></span><svg class="icon"><use href="#i-timer"></use></svg><span>专注</span>
+        </button>
+        <button class="nav-tab" type="button" data-tab="profile">
+          <span class="nav-active-line"></span><svg class="icon"><use href="#i-user"></use></svg><span>我的</span>
+        </button>
+      </nav>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <dialog id="custom-dialog" class="custom-dialog" aria-labelledby="custom-title">
+      <form id="custom-form" novalidate>
+        <div class="dialog-handle" aria-hidden="true"></div>
+        <button id="close-custom" class="dialog-close icon-button" type="button" aria-label="关闭">
+          <svg class="icon"><use href="#i-close"></use></svg>
+        </button>
+        <span class="section-kicker"><span class="signal-dot"></span> DEFINE YOUR OWN PATH</span>
+        <h2 id="custom-title">你的兴趣，不局限于列表。</h2>
+        <p>输入一项你真正想掌握的技能。</p>
+        <label for="custom-input">学习方向</label>
+        <input id="custom-input" name="skill" type="text" maxlength="20" autocomplete="off" placeholder="例如：木工、插画、视频剪辑">
+        <span id="custom-error" class="form-error" role="alert"></span>
+        <button class="primary-button" type="submit"><span>选择这个方向</span><svg class="icon"><use href="#i-arrow-right"></use></svg></button>
+      </form>
+    </dialog>
+  </div>
+
+  <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-path" viewBox="0 0 24 24"><path d="M4 19h5v-5h5V9h5V4"/><path d="M14 4h5v5"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5m6 6-6-6 6-6"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-2-13-4 16"/></symbol>
+    <symbol id="i-design" viewBox="0 0 24 24"><path d="m14 4 6 6L9 21H3v-6L14 4Z"/><path d="m11 7 6 6M3 15l6 6M15 3l6 6"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v11H3V8a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="4"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 4 6 4 9s-1 6-4 9c-3-3-4-6-4-9s1-6 4-9Z"/></symbol>
+    <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13M9 9l11-2"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></symbol>
+    <symbol id="i-writing" viewBox="0 0 24 24"><path d="m4 20 4-1 11-11-3-3L5 16l-1 4Zm10-13 3 3M4 22h16"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 11 9-8 9 8v10h-6v-7H9v7H3V11Z"/></symbol>
+    <symbol id="i-route" viewBox="0 0 24 24"><circle cx="5" cy="18" r="2"/><circle cx="19" cy="6" r="2"/><path d="M7 18h4a3 3 0 0 0 3-3V9a3 3 0 0 1 3-3M10 5H5v5"/></symbol>
+    <symbol id="i-timer" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6m-3 0v3m6 2 2-2"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-5 3-8 8-8s8 3 8 8"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7V5Z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 2 7M4 4v6h6"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 4h6a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H4V4Zm16 0h-4a3 3 0 0 0-3 3v14a3 3 0 0 1 3-3h4V4Z"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 2 2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2L12 2Z"/></symbol>
+  </svg>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

@@ -4,6 +4,10 @@
 !/.nojekyll
 !/README.md
 !/index.html
+!/app.js
+!/styles.css
+!/package.json
+!/package-lock.json
 !/learn.html
 !/theme.css
 !/web-videos.js
