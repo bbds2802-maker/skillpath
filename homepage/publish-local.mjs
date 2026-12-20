@@ -20,7 +20,7 @@ let demo = await readFile(demoPath, 'utf8')
 demo = demo.replace(/\n?<!-- skillpath-launch:start -->[\s\S]*?<!-- skillpath-launch:end -->\n?/, '')
 const launch = `
 <!-- skillpath-launch:start -->
-<div data-skillpath-launch style="position:fixed;inset:0;z-index:2147483647;background:#b9b7a8"></div>
+<div data-skillpath-launch style="position:fixed;inset:0;z-index:2147483647;background:#e7e4da"></div>
 <script defer src="${script}"></script>
 <script>
 // Fail open if the launch bundle is unavailable; the Demo remains usable.
@@ -37,6 +37,6 @@ setTimeout(function () {
 demo = demo.replace('<body>', '<body>' + launch)
 await writeFile(demoPath, demo)
 await writeFile(path.join(root, 'index.html'), `<!doctype html>
-<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><meta name="theme-color" content="#d8d5c5"><title>SkillPath</title><style>html,body{margin:0;background:#d8d5c5}</style><script>location.replace(new URL('./learn.html'+location.search+location.hash,location.href).href)</script><noscript><meta http-equiv="refresh" content="0;url=./learn.html"></noscript></head><body></body></html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><meta name="theme-color" content="#e7e4da"><title>SkillPath</title><style>html,body{margin:0;background:#e7e4da}</style><script>location.replace(new URL('./learn.html'+location.search+location.hash,location.href).href)</script><noscript><meta http-equiv="refresh" content="0;url=./learn.html"></noscript></head><body></body></html>
 `)
 console.log('Launch page integrated into Demo (learn.html). Root entry opens the same Demo.')
