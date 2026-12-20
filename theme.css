@@ -15,6 +15,8 @@
 .video-search-result small { display:block; margin-top:5px; font-size:10px; color:var(--sub); }
 .video-search-result em { display:block; margin-top:6px; font-size:11px; color:var(--accent); font-style:normal; }
 .plat-bili { background:rgba(235,133,158,.92); color:#3c2830; }
+.plat-xhs { background:rgba(255,36,66,.14); color:#a82d43; }
+.plat-douyin { background:rgba(37,244,238,.22); color:#176b70; }
 .vid-card:focus-visible,.video-search-result:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
 /* SkillPath × Figma RT / Soft ABS. Keep the established mobile layout. */
 :root {
@@ -383,4 +385,4 @@ button:disabled { transform: none; box-shadow: var(--rt-edge); }
 .skill-tile.selected { box-shadow: var(--rt-inset); }
 
 .video-search-help { font-size:10px; line-height:1.65; color:var(--sub); margin:9px 0 6px; }
-#bili-search-external { font-size:11px; line-height:1.65; color:var(--accent); text-decoration:underline; text-underline-offset:3px; }
+.video-search-external { font-size:11px; line-height:1.65; color:var(--accent); text-decoration:underline; text-underline-offset:3px; }

@@ -1575,8 +1575,10 @@ setTimeout(function () {
           <div class="chip-row" id="cr-plat">
             <button class="chip" data-v="B站">B站</button>
             <button class="chip on" data-v="YouTube">YouTube</button>
+            <button class="chip" data-v="小红书">小红书</button>
+            <button class="chip" data-v="抖音">抖音</button>
           </div>
-          <label style="display:flex;gap:9px;align-items:center;font-size:12px;margin-bottom:18px"><input id="include-xiaohongshu" type="checkbox">同时匹配小红书补充教程（打开原帖）</label>
+          <p class="video-search-help" style="margin:0 0 18px">小红书自动匹配原帖；抖音可在课时内搜索，或用右上角＋导入完整链接。</p>
           <!-- Public service access -->
           <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;padding:12px 14px;background:var(--a-light);border:1px solid var(--a-light);border-radius:14px">
             <div>
@@ -1638,7 +1640,7 @@ setTimeout(function () {
           </div>
           <div style="display:flex;align-items:center;gap:8px">
             <div class="focus-badge on" id="focus-badge" onclick="openFocusSettings()">Focus on</div>
-            <button class="settings-gear-btn" onclick="openYtImport()" aria-label="导入 B站 / YouTube 教程" title="导入 B站 / YouTube 教程" style="font-size:18px">＋</button>
+            <button class="settings-gear-btn" onclick="openYtImport()" aria-label="导入视频或图文教程" title="导入 B站 / YouTube / 小红书 / 抖音教程" style="font-size:18px">＋</button>
             <button class="settings-gear-btn" onclick="openSettings()" title="API Settings" aria-label="Settings"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 3-1 3-3 1-2 3 2 2v3l3 2 1 4h6l1-4 3-2v-3l2-2-2-3-3-1-1-3H9Z"/><circle cx="12" cy="12" r="3"/></svg></button>
             <div class="avatar" id="home-avatar">S</div>
           </div>
@@ -1691,7 +1693,7 @@ setTimeout(function () {
             <div class="plan-header-title">Your learning plan</div>
             <div class="plan-header-sub" id="plan-header-sub">0 sessions</div>
           </div>
-          <button class="settings-gear-btn" onclick="openYtImport()" aria-label="导入 B站 / YouTube 教程" title="导入 B站 / YouTube 教程" style="font-size:18px">＋</button>
+          <button class="settings-gear-btn" onclick="openYtImport()" aria-label="导入视频或图文教程" title="导入 B站 / YouTube / 小红书 / 抖音教程" style="font-size:18px">＋</button>
         </div>
       </div>
       <div id="plan-list-wrap"></div>
@@ -1726,15 +1728,19 @@ setTimeout(function () {
 
         <div class="l-section-lbl">课程视频</div>
         <form class="lesson-video-search" onsubmit="event.preventDefault();searchLessonVideos()">
-          <label for="lesson-video-query">搜索 B 站教程</label>
-          <div class="video-search-row"><input id="lesson-video-query" type="search" maxlength="120" placeholder="教程关键词，或 B站完整视频链接" oninput="updateBiliSearchLink()" required><button id="lesson-video-search-btn" type="submit">搜索</button></div>
-          <p class="video-search-help">输入关键词搜索，或粘贴 B站完整视频链接，添加到本课。</p>
-          <a id="bili-search-external" target="_blank" rel="noopener noreferrer">去 B站搜索这些关键词 ↗</a>
+          <label for="lesson-video-query">搜索 B站，或导入其他平台链接</label>
+          <div class="video-search-row"><input id="lesson-video-query" type="search" maxlength="120" placeholder="关键词，或 B站 / YouTube / 小红书 / 抖音完整链接" oninput="updateBiliSearchLink()" required><button id="lesson-video-search-btn" type="submit">搜索</button></div>
+          <p class="video-search-help">输入关键词搜索 B站，或粘贴四个平台的完整链接直接添加。</p>
+          <div style="display:flex;gap:12px;flex-wrap:wrap">
+            <a id="bili-search-external" class="video-search-external" target="_blank" rel="noopener noreferrer">B站搜索 ↗</a>
+            <a id="xhs-search-external" class="video-search-external" target="_blank" rel="noopener noreferrer">小红书搜索 ↗</a>
+            <a id="douyin-search-external" class="video-search-external" target="_blank" rel="noopener noreferrer">抖音搜索 ↗</a>
+          </div>
           <p id="lesson-video-search-status" role="status"></p>
           <div id="lesson-video-results"></div>
         </form>
         <div id="l-videos"></div>
-        <div class="l-section-lbl">小红书 · 补充教程</div>
+        <div class="l-section-lbl">小红书 · 平台教程</div>
         <form class="lesson-video-search" onsubmit="event.preventDefault();searchLessonNotes()">
           <label for="lesson-note-query">按本课目标找教程</label>
           <div class="video-search-row"><input id="lesson-note-query" type="search" maxlength="50" placeholder="学习目标或教程关键词" required><button id="lesson-note-search-btn" type="submit">匹配教程</button></div>
@@ -1873,7 +1879,7 @@ setTimeout(function () {
     <div class="settings-panel" id="settings-panel">
       <div class="sp-handle"></div>
       <div class="sp-title">应用设置</div><p class="sp-sub">iPhone：用 Safari 的分享菜单选择“添加到主屏幕”，即可从桌面打开。</p>
-      <div class="sp-sub">当前计划和笔记保存在本机，清除浏览器数据会丢失记录。网页版目前同时保存一份计划。联网功能通过应用后端使用 Groq、B站、YouTube 和小红书；B站与小红书搜索由 Qovia 提供，不需要你填写 API 密钥。</div>
+      <div class="sp-sub">当前计划和笔记保存在本机，清除浏览器数据会丢失记录。网页版目前同时保存一份计划。联网功能通过应用后端使用 Groq、B站、YouTube 和小红书；B站与小红书搜索由 Qovia 提供，不需要你填写 API 密钥。抖音支持完整链接导入与原站搜索。</div>
       <p class="sp-sub">生成或搜索时自动接入服务，必要时会提示完成访问验证。生成计划会发送学习目标和时间安排，搜索会发送技能与查询词；笔记仅在你确认生成回顾后发送。验证凭证最长有效两小时，不代表账号或跨设备同步。</p>
       <p class="sp-sub" id="web-connection-status" role="status">教程服务已统一接入，无需配置 API</p>
       <p class="sp-sub" id="local-service-notice" hidden>当前地址是本地界面预览，正式服务只允许已发布的网页访问。<a href="https://skillpath-entry.pages.dev/app/" target="_blank" rel="noopener noreferrer" style="color:var(--accent);text-decoration:underline">打开正式联网版</a></p>
@@ -1895,13 +1901,13 @@ setTimeout(function () {
     <div class="settings-panel" id="yt-import-sheet">
       <div class="sp-handle"></div>
       <div class="sp-title">Import a lesson</div>
-      <div class="sp-sub">粘贴 B站或 YouTube 视频链接，加入学习计划。</div>
+      <div class="sp-sub">粘贴 B站、YouTube、小红书或抖音链接，加入学习计划。</div>
 
       <!-- URL row -->
       <label class="field-lbl" for="yt-import-url">视频链接</label>
       <div style="display:flex;gap:8px;margin-bottom:18px">
         <input class="field-input" id="yt-import-url" type="url"
-          placeholder="bilibili.com/video/BV… 或 YouTube 链接"
+          placeholder="B站 / YouTube / 小红书 / 抖音完整链接"
           style="margin-bottom:0;flex:1" oninput="onYtUrlInput()" />
         <button id="yt-fetch-btn" onclick="ytImportFetch()"
           style="background:var(--accent);border:none;border-radius:16px;color:#fff;
@@ -1915,7 +1921,7 @@ setTimeout(function () {
       <div id="yt-import-nokey" style="display:none;
         background:rgba(251,191,36,.08);border:1px solid rgba(251,191,36,.25);
         border-radius:12px;padding:12px 14px;margin-bottom:16px;font-size:12px;color:var(--amber)">
-        <span id="video-manual-hint">视频资料暂时无法读取，请输入标题。B站链接仍可用官方播放器观看。</span>
+        <span id="video-manual-hint">内容资料暂时无法读取，请输入标题。小红书与抖音内容将在新窗口打开。</span>
         <input class="field-input" id="yt-manual-title" type="text"
           placeholder="Video title" style="margin-top:10px;margin-bottom:0" />
       </div>
@@ -2099,16 +2105,22 @@ function ytTypeChip(el) {
 
 async function ytImportFetch() {
   const url=document.getElementById('yt-import-url').value.trim(),button=document.getElementById('yt-fetch-btn'),parsed=SkillPathVideos.parse(url);
-  if(!parsed){showToast('请粘贴完整的 B站 BV 视频链接或 YouTube 视频链接；B站短链接请先打开再复制完整网址');return;}
+  if(!parsed){showToast('请粘贴 B站、YouTube、小红书或抖音的完整内容链接；短链接请先打开再复制完整网址');return;}
   button.disabled=true;button.textContent='读取中…';window._ytImp=null;
   try{
     let video;
-    try{({video}=await WebAPI.run('videoDetails',{url}));}
-    catch(error){
-      if(parsed.platform!=='B站')throw error;
-      video={...parsed,t:'B站视频 · '+parsed.bvid,c:'',durMins:null,manual:true};
+    if(SkillPathVideos.isExternal(parsed)){
+      video={...parsed,t:parsed.platform+'教程 · '+parsed.videoId,c:parsed.platform,durMins:null,manual:true};
       document.getElementById('yt-import-nokey').style.display='block';
-      document.getElementById('video-manual-hint').textContent=error.message+'。可填写视频标题后添加，仍使用 B站官方播放器。';
+      document.getElementById('video-manual-hint').textContent='请填写内容标题；添加后点击卡片会在新窗口打开'+parsed.platform+'原内容。';
+    }else{
+      try{({video}=await WebAPI.run('videoDetails',{url}));}
+      catch(error){
+        if(parsed.platform!=='B站')throw error;
+        video={...parsed,t:'B站视频 · '+parsed.bvid,c:'',durMins:null,manual:true};
+        document.getElementById('yt-import-nokey').style.display='block';
+        document.getElementById('video-manual-hint').textContent=error.message+'。可填写视频标题后添加，仍使用 B站官方播放器。';
+      }
     }
     window._ytImp={...video,title:video.t,channel:video.c,ytDesc:video.description||'',inputURL:url};
     const thumb=document.getElementById('yt-imp-thumb');thumb.src=SkillPathVideos.thumbnail(video);thumb.hidden=!thumb.getAttribute('src');
@@ -2614,8 +2626,8 @@ async function startGenerate() {
   S.len = chipVal('cr-len') || '30 min';
   S.style = chipVal('cr-style') || 'visual demos';
   S.platforms = [...document.querySelectorAll('#cr-plat .chip.on')].map(c => c.dataset.v);
-  S.includeXiaohongshu=document.getElementById('include-xiaohongshu').checked;
-  if (!S.platforms.length) S.platforms = ['YouTube'];
+  S.includeXiaohongshu=S.platforms.includes('小红书');
+  if (!S.platforms.length) { S.platforms = ['YouTube']; S.includeXiaohongshu=false; }
 
   await runGeneration();
 }
@@ -2676,7 +2688,7 @@ async function runGeneration() {
     S.serviceWarnings.push('视频未匹配：'+err.message);
   }
 
-  if(S.includeXiaohongshu!==false){
+  if(S.includeXiaohongshu){
     try{S.lessons=await resolveAllLessonNotes(S.lessons);}
     catch(err){S.serviceWarnings.push('小红书教程暂未匹配：'+err.message);}
   }
@@ -2696,8 +2708,10 @@ async function runGeneration() {
 async function generateWithAI() {
   if(!hasAIService())throw new Error('AI 服务暂不可用，请稍后重试');
   const base=buildPlan(),lessons=[];
+  const videoPlatforms=S.platforms.filter(p=>['B站','YouTube'].includes(p));
+  const plannerPlatforms=videoPlatforms.length?videoPlatforms:['YouTube'];
   for(let offset=0;offset<base.length;offset+=8){
-    const result=await WebAPI.run('generatePlan',{skill:S.skill,goal:S.goal||'',level:S.level,style:S.style,platforms:S.platforms,minutes:parseInt(S.len)||30,count:Math.min(8,base.length-offset),offset,totalCount:base.length,previousTopics:lessons.map(l=>l.title)});
+    const result=await WebAPI.run('generatePlan',{skill:S.skill,goal:S.goal||'',level:S.level,style:S.style,platforms:plannerPlatforms,minutes:parseInt(S.len)||30,count:Math.min(8,base.length-offset),offset,totalCount:base.length,previousTopics:lessons.map(l=>l.title)});
     lessons.push(...result.lessons.map((row,i)=>({...base[offset+i],...row,id:base[offset+i].id,date:base[offset+i].date,duration:base[offset+i].duration,videos:[]})));
   }
   return lessons;
@@ -2728,8 +2742,9 @@ const EDU_KEYWORDS = ['academy','tutorial','learn','course','school','education'
 const ytSearchCache = new Map();
 
 async function resolveAllLessonVideos(lessons) {
+  const platforms=(S.platforms?.length?[...S.platforms]:['YouTube']).filter(p=>['B站','YouTube'].includes(p));
+  if(!platforms.length)return lessons;
   if(!hasVideoService())throw new Error('教程搜索服务暂不可用，请稍后重试');
-  const platforms=S.platforms?.length?[...S.platforms]:['YouTube'];
   const usesBili=platforms.includes('B站'),batchSize=usesBili?6:48,planId=S.planId;
   const skill=S.skill,goal=S.goal||'',level=S.level,minutes=parseInt(S.len)||30;
   const hasVideo=l=>(l.videos||[]).some(v=>!v.noVideo&&SkillPathVideos.valid(v));
@@ -2774,7 +2789,7 @@ async function resolveAllLessonVideos(lessons) {
     const rows=new Map((result.lessons||[]).map(row=>[row.id,row])),updates=new Map();
     for(const group of batch){
       const row=rows.get(group[0].id);
-      const videos=(row?.videos||[]).filter(v=>!v.noVideo&&SkillPathVideos.valid(v)&&(!SkillPathVideos.isBili(v)||v.source==='live-search')).map(v=>({...v,platform:SkillPathVideos.isBili(v)?'B站':'YouTube'}));
+      const videos=(row?.videos||[]).filter(v=>!v.noVideo&&SkillPathVideos.valid(v)&&(!SkillPathVideos.isBili(v)||v.source==='live-search')).map(v=>({...v,platform:SkillPathVideos.platform(v)}));
       for(const l of group)updates.set(l.id,{videos:videos.map(v=>({...v})),totalVideoMins:Math.min(Number(row?.totalVideoMins)||0,parseInt(l.duration)||minutes),videoMatchState:videos.length?'matched':'unmatched'});
     }
     output=output.map(l=>updates.has(l.id)?{...l,...updates.get(l.id)}:l);
@@ -2788,15 +2803,16 @@ let videoRepairPlan=null,videoRepairMessage=null;
 async function repairPlanVideos(){
   if(videoRepairPlan||!S.lessons?.length)return;
   const planId=S.planId,warningStart=S.serviceWarnings.length;videoRepairPlan=planId||'current';videoRepairMessage=null;renderHome();
-  const initialMissing=S.lessons.filter(l=>!(l.videos||[]).some(v=>!v.noVideo&&SkillPathVideos.valid(v))).length;
+  const initialMissing=S.lessons.filter(l=>!lessonHasTutorial(l)).length;
   try{
-    const output=await resolveAllLessonVideos(S.lessons);
+    let output=await resolveAllLessonVideos(S.lessons);
+    if(S.includeXiaohongshu)output=await resolveAllLessonNotes(output);
     if(S.planId!==planId)return;
     S.lessons=output;saveCurrentPlan();
-    const missing=output.filter(l=>!(l.videos||[]).some(v=>!v.noVideo&&SkillPathVideos.valid(v))).length;
+    const missing=output.filter(l=>!lessonHasTutorial(l)).length;
     const warning=S.serviceWarnings.slice(warningStart).at(-1);
     videoRepairMessage=missing?{planId,text:warning||'暂未找到适合部分课时的教程，可稍后再试。'}:null;
-    showToast(!missing?'课程视频已补全':missing<initialMissing?'已补充课程视频，部分课时仍待匹配':videoRepairMessage.text);
+    showToast(!missing?'课程教程已补全':missing<initialMissing?'已补充课程教程，部分课时仍待匹配':videoRepairMessage.text);
   }catch(error){if(S.planId===planId){videoRepairMessage={planId,text:error.message};showToast(error.message);}}
   finally{
     videoRepairPlan=null;
@@ -2991,7 +3007,7 @@ function onYtError(event) {
 }
 
 function ytPlayLesson(lesson) {
-  ytPlaylist    = (lesson.videos || []).filter(SkillPathVideos.valid);
+  ytPlaylist    = (lesson.videos || []).filter(v=>SkillPathVideos.valid(v)&&!SkillPathVideos.isExternal(v));
   ytPlaylistIdx = 0;
   ytTargetMins  = parseInt(lesson.duration) || 30;
 
@@ -3086,6 +3102,10 @@ function lessonTotalMins(l) {
   }, 0);
 }
 
+function lessonHasTutorial(lesson){
+  return (lesson.videos||[]).some(v=>!v.noVideo&&SkillPathVideos.valid(v))||(lesson.resources||[]).some(r=>SkillPathVideos.noteURL(r));
+}
+
 // Duration badge HTML: "XX min / YY min"
 function durBadgeHtml(lesson) {
   const hasVideo = (lesson.videos || []).some(v => !v.noVideo && SkillPathVideos.valid(v));
@@ -3119,11 +3139,12 @@ function renderProgress() {
 function renderHome() {
   let notice=document.getElementById('plan-service-status');
   if(!notice){notice=document.createElement('p');notice.id='plan-service-status';notice.className='web-plan-notice';document.getElementById('today-card-wrap').before(notice);}
-  const missing=S.lessons.filter(l=>!(l.videos||[]).some(v=>!v.noVideo&&SkillPathVideos.valid(v))).length;
+  const missing=S.lessons.filter(l=>!lessonHasTutorial(l)).length;
   notice.hidden=!missing;
+  const canAutoMatch=(S.platforms||[]).some(p=>['B站','YouTube'].includes(p))||S.includeXiaohongshu;
   const savedVideoWarning=(S.serviceWarnings||[]).filter(w=>/视频匹配|视频未匹配|后续课时|^B站：|^YouTube：/.test(w)).at(-1);
-  const matchMessage=videoRepairMessage?.planId===S.planId?videoRepairMessage.text:savedVideoWarning||'部分课程尚未匹配视频。';
-  notice.innerHTML=missing?`<span>${videoRepairPlan?'正在为你准备课程视频…':escapeHTML(matchMessage)}</span> <button type="button" class="text-button" onclick="repairPlanVideos()" ${videoRepairPlan?'disabled':''}>${videoRepairPlan?'正在匹配…':'补全课程视频'}</button>`:'';
+  const matchMessage=videoRepairMessage?.planId===S.planId?videoRepairMessage.text:savedVideoWarning||'部分课程尚未匹配教程。';
+  notice.innerHTML=missing?(canAutoMatch?`<span>${videoRepairPlan?'正在为你准备课程教程…':escapeHTML(matchMessage)}</span> <button type="button" class="text-button" onclick="repairPlanVideos()" ${videoRepairPlan?'disabled':''}>${videoRepairPlan?'正在匹配…':'补全课程教程'}</button>`:'<span>抖音教程可在课时内搜索，或点右上角＋导入完整链接。</span>'):'';
 
   const today = fmtDate(new Date());
   const DAYS = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
@@ -3366,8 +3387,10 @@ function renderPlanList() {
 let lessonSearchVersion=0,lessonSearchResults=[];
 function updateBiliSearchLink(){
   const value=document.getElementById('lesson-video-query').value.trim();
-  document.getElementById('bili-search-external').href='https://search.bilibili.com/all?keyword='+encodeURIComponent(value.slice(0,120));
-  document.getElementById('lesson-video-search-btn').textContent=SkillPathVideos.parse(value)?.platform==='B站'?'添加':'搜索';
+  document.getElementById('bili-search-external').href=SkillPathVideos.searchURL('B站',value);
+  document.getElementById('xhs-search-external').href=SkillPathVideos.searchURL('小红书',value);
+  document.getElementById('douyin-search-external').href=SkillPathVideos.searchURL('抖音',value);
+  document.getElementById('lesson-video-search-btn').textContent=SkillPathVideos.parse(value)?'添加':'搜索';
 }
 function resetLessonVideoSearch(lesson){
   lessonSearchVersion++;lessonSearchResults=[];
@@ -3381,8 +3404,10 @@ async function searchLessonVideos(){
   if(!S.curLesson)return;
   const query=document.getElementById('lesson-video-query').value.trim();if(!query){showToast('请输入教程搜索词');return;}
   const parsed=SkillPathVideos.parse(query);
-  if(parsed?.platform==='B站'){
-    lessonSearchResults=[{...parsed,t:'B站视频 · '+parsed.bvid+(parsed.page>1?' · 第 '+parsed.page+' 集':''),c:'B站',durMins:null}];
+  if(parsed){
+    const name=SkillPathVideos.platform(parsed);
+    const title=name==='B站'?'B站视频 · '+parsed.bvid+(parsed.page>1?' · 第 '+parsed.page+' 集':''):name+'内容 · '+parsed.videoId;
+    lessonSearchResults=[{...parsed,t:title,c:name,durMins:null}];
     addLessonSearchVideo(0);return;
   }
   const version=++lessonSearchVersion,lessonId=S.curLesson.id,button=document.getElementById('lesson-video-search-btn'),status=document.getElementById('lesson-video-search-status');
@@ -3403,7 +3428,7 @@ function addLessonSearchVideo(index){
   const playKey=SkillPathVideos.identity(video),from=S.prevTab;
   openLesson(lesson.id,from);clearTimeout(ytLessonTimer);ytPlayLesson(lesson);
   const idx=ytPlaylist.findIndex(v=>SkillPathVideos.identity(v)===playKey);if(idx>=0)ytJumpTo(idx);
-  showToast(existing<0?'已添加 B站教程':'已选择这个视频');
+  showToast(existing<0?'已添加 '+SkillPathVideos.platform(video)+' 教程':'已选择这个内容');
 }
 
 function openLesson(id, from) {
@@ -3443,10 +3468,11 @@ function openLesson(id, from) {
 
   const gradients = ['#e8ecf5', '#ececf0', '#e5eaf0'];
 
-  const playableVideos = (l.videos || []).filter(SkillPathVideos.valid);
+  const playableVideos = (l.videos || []).filter(v=>SkillPathVideos.valid(v)&&!SkillPathVideos.isExternal(v));
 
   document.getElementById('l-videos').innerHTML = (l.videos||[]).map((v,i) => {
-    const pc = SkillPathVideos.isBili(v) ? 'plat-bili' : 'plat-yt';
+    const name=SkillPathVideos.platform(v);
+    const pc = {'B站':'plat-bili','YouTube':'plat-yt','小红书':'plat-xhs','抖音':'plat-douyin'}[name]||'plat-yt';
 
     if (!SkillPathVideos.valid(v)) {
       return `
@@ -3462,20 +3488,35 @@ function openLesson(id, from) {
         </div>`;
     }
 
-    // Find index in playable playlist for click handler
-    const playIdx = playableVideos.findIndex(pv => SkillPathVideos.identity(pv) === SkillPathVideos.identity(v));
     const thumb = SkillPathVideos.thumbnail(v);
     const durLabel = v.watchNote
       ? v.watchNote
       : v.durMins ? `${v.durMins} min` : v.d || '';
     const watchNote = v.watchNote
       ? `<div class="vid-watch-note">⏩ ${escapeHTML(v.watchNote)}</div>` : '';
+    const thumbImage=thumb?`<img src="${escapeHTML(thumb)}" alt="" referrerpolicy="no-referrer" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none'">`:'';
 
+    if(SkillPathVideos.isExternal(v)){
+      return `
+        <a class="vid-card" href="${escapeHTML(SkillPathVideos.url(v))}" target="_blank" rel="noopener noreferrer" aria-label="在 ${name} 打开 ${escapeHTML(v.t)}" style="display:block;text-decoration:none;color:var(--text)">
+          <div class="vid-thumb" style="background:${gradients[i%gradients.length]};position:relative;overflow:hidden">
+            <div class="vid-platform-chip ${pc}">${name}</div>
+            <div class="vid-play" style="position:relative;z-index:2">↗</div>
+          </div>
+          <div class="vid-info">
+            <div class="vid-title">${escapeHTML(v.t)}</div>
+            <div class="vid-meta">${escapeHTML(v.c||name)} · 打开原内容 ↗</div>
+          </div>
+        </a>`;
+    }
+
+    // Find index in playable playlist for click handler
+    const playIdx = playableVideos.findIndex(pv => SkillPathVideos.identity(pv) === SkillPathVideos.identity(v));
     return `
       <div class="vid-card" id="vid-card-${i}" role="button" tabindex="0" aria-label="播放 ${escapeHTML(v.t)}" onclick="ytJumpTo(${playIdx})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();ytJumpTo(${playIdx})}">
         <div class="vid-thumb" style="background:${gradients[i%gradients.length]};position:relative;overflow:hidden">
-          <img src="${escapeHTML(thumb)}" alt="" referrerpolicy="no-referrer" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none'">
-          <div class="vid-platform-chip ${pc}">${escapeHTML(SkillPathVideos.isBili(v)?'B站':'YouTube')}</div>
+          ${thumbImage}
+          <div class="vid-platform-chip ${pc}">${name}</div>
           <div class="vid-dur-chip">${escapeHTML(durLabel)}</div>
           <div class="vid-play" style="position:relative;z-index:2">▶</div>
         </div>
@@ -3485,7 +3526,7 @@ function openLesson(id, from) {
           ${watchNote}
         </div>
       </div>`;
-  }).join('') || '<p class="web-plan-notice">这一课尚未匹配视频。可在上方搜索 B站教程，或用＋导入 B站 / YouTube 链接。</p>';
+  }).join('') || '<p class="web-plan-notice">这一课尚未匹配教程。可在上方搜索 B站，或用＋导入 B站 / YouTube / 小红书 / 抖音链接。</p>';
 
   document.getElementById('l-tips').innerHTML = `
     <div class="tip-box">
