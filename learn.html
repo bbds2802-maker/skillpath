@@ -11,6 +11,7 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./web-icon.png">
 <script src="./web-videos.js"></script>
+<script src="./web-tutorials.js"></script>
 <script src="./web-session.js"></script>
 <script src="./web-api.js"></script>
 <script src="./web-ui.js"></script>
@@ -1724,6 +1725,11 @@ setTimeout(function () {
           </div>
         </div>
 
+        <div class="l-section-lbl">智能匹配教程</div>
+        <section class="smart-tutorials" id="smart-tutorials" aria-live="polite" aria-label="本课智能匹配教程">
+          <p class="st-hint">正在为这一课准备教程…</p>
+        </section>
+
         <div class="l-section-lbl">课程视频</div>
         <form class="lesson-video-search" onsubmit="event.preventDefault();searchLessonVideos()">
           <label for="lesson-video-query">搜索 B 站教程</label>
@@ -2818,6 +2824,23 @@ async function resolveAllLessonNotes(lessons){
   }
   return output;
 }
+function renderSmartTutorials(lesson){
+  const host=document.getElementById('smart-tutorials');
+  if(!host||!lesson||!window.SkillPathTutorials)return;
+  const supported=['YouTube','B站','小红书'];
+  const preferred=(Array.isArray(S.platforms)?S.platforms:[]).filter(platform=>supported.includes(platform));
+  window.SkillPathTutorials.mount(host,{
+    id:lesson.id,
+    title:lesson.title,
+    query:lesson.query,
+    minutes:parseInt(lesson.duration)||30
+  },{
+    skill:S.skill,
+    goal:S.goal,
+    level:S.level,
+    platforms:[...new Set([...preferred,...supported])]
+  });
+}
 function renderLessonResources(lesson){
   const notes=(lesson.resources||[]).filter(r=>SkillPathVideos.noteURL(r));
   document.getElementById('l-resources').innerHTML=notes.length?notes.map(n=>`<a class="vid-card" href="${escapeHTML(SkillPathVideos.noteURL(n))}" target="_blank" rel="noopener noreferrer" style="display:block;text-decoration:none;color:var(--text);padding:16px"><div style="font-size:10px;color:var(--accent);margin-bottom:7px">小红书 · ${n.noteType==='video'?'视频笔记':'图文笔记'}</div><div class="vid-title">${escapeHTML(n.title)}</div><div class="vid-meta" style="margin-top:7px">${escapeHTML(n.author||'小红书作者')} · 打开原帖 ↗</div></a>`).join(''):'<p style="font-size:12px;color:var(--sub);line-height:1.7">暂未匹配到补充教程，可点击上方「匹配教程」再找找。</p>';
@@ -3436,6 +3459,7 @@ function openLesson(id, from) {
   document.getElementById('lesson-note-query').value=SkillPathVideos.searchQuery(S.skill,l).slice(0,50);
   document.getElementById('lesson-note-status').textContent='原帖将在新窗口打开，部分内容可能需要登录小红书。';
   renderLessonResources(l);
+  renderSmartTutorials(l);
   const d = new Date(l.date+'T12:00:00');
   document.getElementById('l-date').textContent = d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
   document.getElementById('l-dur').textContent = `⏱ ${l.duration}`;

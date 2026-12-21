@@ -1,0 +1,15 @@
+{
+  "name": "skillpath",
+  "version": "0.3.0",
+  "private": true,
+  "type": "module",
+  "description": "SkillPath — 把学习目标拆成课时，并为每一课匹配真实教程。",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server/index.mjs",
+    "build": "sh build.sh",
+    "test": "node --test"
+  }
+}
